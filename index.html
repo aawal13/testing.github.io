@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Nama Perusahaan — Tagline Singkat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0D1F3C;
+      --gold:   #C9963A;
+      --cream:  #F8F5EF;
+      --white:  #FFFFFF;
+      --gray:   #6B7280;
+      --light:  #EDE9E0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(13,31,60,0.95);
+      backdrop-filter: blur(8px);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: .45rem 1.1rem;
+      border-radius: 4px;
+      font-weight: 700 !important;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 6rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(201,150,58,0.12) 0%, transparent 70%);
+    }
+    .hero-content { max-width: 680px; position: relative; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,150,58,0.4);
+      padding: .3rem .8rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .hero-content h1 span { color: var(--gold); }
+    .hero-content p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      padding: .85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-weight: 600;
+      padding: .85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      margin-left: 1rem;
+      transition: border-color .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── STATS ── */
+    #stats {
+      background: var(--white);
+      padding: 2.8rem 5%;
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      justify-content: center;
+      border-bottom: 1px solid var(--light);
+    }
+    .stat { text-align: center; min-width: 140px; }
+    .stat strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat strong span { color: var(--gold); }
+    .stat p { font-size: 0.82rem; color: var(--gray); margin-top: .3rem; font-weight: 500; letter-spacing: 0.04em; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5rem 5%; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--gray); max-width: 520px; font-size: 1rem; }
+
+    /* ── TENTANG ── */
+    #tentang { background: var(--cream); }
+    .tentang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .tentang-visual {
+      background: var(--navy);
+      border-radius: 8px;
+      height: 360px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .tentang-visual::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,150,58,0.25) 0%, transparent 60%);
+    }
+    .tentang-visual span {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: rgba(255,255,255,0.08);
+      position: relative; z-index: 1;
+      user-select: none;
+    }
+    .tentang-text ul { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: .9rem; }
+    .tentang-text ul li {
+      display: flex; align-items: flex-start; gap: .75rem;
+      font-size: 0.95rem; color: var(--navy);
+    }
+    .tentang-text ul li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.7rem;
+      margin-top: .3rem;
+      flex-shrink: 0;
+    }
+
+    /* ── LAYANAN ── */
+    #layanan { background: var(--white); }
+    .layanan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--light);
+      border-radius: 8px;
+      padding: 2rem 1.75rem;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .card:hover { box-shadow: 0 8px 28px rgba(13,31,60,0.1); transform: translateY(-3px); }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; color: var(--navy); }
+    .card p { font-size: 0.88rem; color: var(--gray); line-height: 1.65; }
+
+    /* ── TESTIMONI ── */
+    #testimoni { background: var(--navy); }
+    #testimoni .section-title { color: var(--white); }
+    #testimoni .section-label { color: var(--gold); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+    .testi-card p { color: rgba(255,255,255,0.75); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    .testi-author { display: flex; align-items: center; gap: .75rem; }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--navy); font-size: 0.9rem;
+    }
+    .testi-name { font-weight: 700; color: var(--white); font-size: 0.9rem; }
+    .testi-role { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+
+    /* ── KONTAK ── */
+    #kontak { background: var(--cream); }
+    .kontak-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+    .kontak-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .kontak-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .kontak-icon {
+      width: 44px; height: 44px;
+      background: var(--navy);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .kontak-item h4 { font-size: 0.8rem; color: var(--gray); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .kontak-item p { font-size: 0.95rem; color: var(--navy); font-weight: 500; }
+    .kontak-form { display: flex; flex-direction: column; gap: 1rem; }
+    .kontak-form input,
+    .kontak-form textarea {
+      width: 100%;
+      padding: .8rem 1rem;
+      border: 1.5px solid var(--light);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--white);
+      color: var(--navy);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .kontak-form input:focus,
+    .kontak-form textarea:focus { border-color: var(--gold); }
+    .kontak-form textarea { resize: vertical; min-height: 120px; }
+    .kontak-form button {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: .9rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .kontak-form button:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.82rem;
+    }
+    footer span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .tentang-grid, .kontak-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .tentang-visual { height: 220px; }
+      .btn-outline { margin-left: 0; margin-top: .75rem; }
+      .hero-content .btn-outline { display: block; width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">NamaPerusahaan</div>
+    <ul class="nav-links">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+      <li><a href="#kontak" class="nav-cta">Hubungi Kami</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Terpercaya Sejak 2015</div>
+      <h1>Solusi Terbaik untuk <span>Bisnis Anda</span> yang Berkembang</h1>
+      <p>Kami hadir untuk membantu usaha Anda tumbuh lebih cepat dengan layanan profesional, tim berpengalaman, dan komitmen penuh terhadap kepuasan klien.</p>
+      <a href="#layanan" class="btn-primary">Lihat Layanan Kami</a>
+      <a href="#kontak" class="btn-outline">Konsultasi Gratis</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div id="stats">
+    <div class="stat"><strong>10<span>+</span></strong><p>Tahun Pengalaman</p></div>
+    <div class="stat"><strong>500<span>+</span></strong><p>Klien Puas</p></div>
+    <div class="stat"><strong>98<span>%</span></strong><p>Tingkat Kepuasan</p></div>
+    <div class="stat"><strong>50<span>+</span></strong><p>Tim Profesional</p></div>
+  </div>
+
+  <!-- TENTANG -->
+  <section id="tentang">
+    <div class="tentang-grid">
+      <div class="tentang-visual"><span>10+</span></div>
+      <div class="tentang-text">
+        <p class="section-label">Tentang Kami</p>
+        <h2 class="section-title">Dedikasi Penuh untuk Kemajuan Bisnis Anda</h2>
+        <p class="section-desc">Kami adalah perusahaan yang berfokus pada pemberian solusi inovatif dan berkualitas tinggi. Dengan pengalaman lebih dari satu dekade, kami telah membantu ratusan klien mencapai tujuan bisnis mereka.</p>
+        <ul>
+          <li>Tim profesional bersertifikasi dan berpengalaman di bidangnya</li>
+          <li>Pendekatan personal — setiap klien mendapat perhatian penuh</li>
+          <li>Proses transparan dari awal hingga hasil akhir</li>
+          <li>Garansi kepuasan dan dukungan purna jual</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section id="layanan">
+    <p class="section-label">Layanan Kami</p>
+    <h2 class="section-title">Apa yang Kami Tawarkan</h2>
+    <p class="section-desc">Rangkaian layanan lengkap dirancang khusus untuk memenuhi kebutuhan bisnis Anda dari awal hingga berkembang.</p>
+    <div class="layanan-grid">
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h3>Konsultasi Bisnis</h3>
+        <p>Analisis mendalam dan rekomendasi strategis untuk mendorong pertumbuhan usaha Anda ke level berikutnya.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚙️</span>
+        <h3>Pengembangan Produk</h3>
+        <p>Dari konsep hingga peluncuran, kami mendampingi pengembangan produk Anda dengan metodologi terbukti.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📈</span>
+        <h3>Pemasaran Digital</h3>
+        <p>Strategi pemasaran berbasis data yang meningkatkan visibilitas dan konversi bisnis Anda secara signifikan.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <h3>Dukungan Penuh</h3>
+        <p>Tim support kami siap membantu 24/7 memastikan operasional bisnis Anda berjalan tanpa hambatan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section id="testimoni">
+    <p class="section-label">Testimoni</p>
+    <h2 class="section-title">Kata Klien Kami</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Pelayanan sangat profesional dan hasilnya melampaui ekspektasi kami. Sangat direkomendasikan untuk bisnis yang ingin berkembang cepat."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AR</div>
+          <div>
+            <div class="testi-name">Ahmad Rizki</div>
+            <div class="testi-role">Owner, CV Maju Bersama</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"Tim yang responsif dan solusi yang tepat sasaran. Omzet kami meningkat 40% dalam 3 bulan pertama bekerja sama dengan mereka."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SW</div>
+          <div>
+            <div class="testi-name">Siti Wulandari</div>
+            <div class="testi-role">Direktur, PT Sejahtera Abadi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"Transparan, jujur, dan benar-benar peduli dengan perkembangan bisnis klien. Ini bukan sekadar vendor, tapi mitra bisnis yang bisa diandalkan."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">BH</div>
+          <div>
+            <div class="testi-name">Budi Hartono</div>
+            <div class="testi-role">CEO, Toko Online Nusantara</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak">
+    <p class="section-label">Hubungi Kami</p>
+    <h2 class="section-title">Mari Mulai Percakapan</h2>
+    <div class="kontak-grid">
+      <div class="kontak-info">
+        <div class="kontak-item">
+          <div class="kontak-icon">📍</div>
+          <div>
+            <h4>Alamat</h4>
+            <p>Jl. Contoh No. 123, Kota Anda, Indonesia</p>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">📞</div>
+          <div>
+            <h4>Telepon</h4>
+            <p>+62 812 3456 7890</p>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>info@namaperusahaan.com</p>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">🕐</div>
+          <div>
+            <h4>Jam Operasional</h4>
+            <p>Senin – Jumat, 08.00 – 17.00 WITA</p>
+          </div>
+        </div>
+      </div>
+      <form class="kontak-form" onsubmit="kirimPesan(event)">
+        <input type="text" placeholder="Nama Lengkap" required />
+        <input type="email" placeholder="Alamat Email" required />
+        <input type="text" placeholder="Subjek" />
+        <textarea placeholder="Tulis pesan Anda di sini..."></textarea>
+        <button type="submit">Kirim Pesan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>NamaPerusahaan</span>. Dibuat dengan ❤️ untuk kemajuan bisnis Indonesia.</p>
+  </footer>
+
+  <script>
+    function kirimPesan(e) {
+      e.preventDefault();
+      alert('Pesan berhasil dikirim! Kami akan menghubungi Anda segera.');
+      e.target.reset();
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
